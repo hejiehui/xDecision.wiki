@@ -71,6 +71,7 @@
 <path index="2">代表该路径匹配index值为2的decision，既”decision2”
 0:1代表第0个factor的第1个值。既factor: Age对应的第一个值above 20
 由之前的图可以看出当Age above 20的时候，可以获得decision2
+
 ![Sample.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/sample_1.png)
 
 #### 样例2
@@ -79,6 +80,7 @@
 0:0|1:1代表两个链接：
 * 0:0。含义为第0个factor的第0个值，既Age below 20
 * 1:1。含义为第1个factor的第一个值，既Rank为level 2
+
 ![Sample.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/sample_2.png)
 
 # 新增模型元素
@@ -138,6 +140,7 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
 
 ## parser
 用于解析用户自定义的factor或decision。如果没有提供，则缺省实现DefaultParser就是简单的使用对应的字符串。对应接口为：
+
 [XDecisionTreeParser](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/XDecisionTreeParser.java)
 
     public interface XDecisionTreeParser {
@@ -146,10 +149,12 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
     }
 
 如果不提供自定义实现，则缺省实现为：
+
 [DefaultParser](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/DefaultParser.java)
 
 ## evaluator
 允许用户自定义如何对path进行解析。返回值时某个factor的path/value。接口定义：
+
 [PathEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/PathEvaluator.java)
 
     public interface PathEvaluator {
@@ -157,6 +162,7 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
     }
 
 如果不提供自定义实现，则缺省实现为：
+
 [DefaultEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/DefaultEvaluator.java)
 
 ### AviatorPathEvaluator
@@ -165,5 +171,7 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
 [AviatorPathEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/ext/AviatorPathEvaluator.java)
 
 该实现主要是为了支持用户对factor下面的路径进行动态解析。具体做法是用factor的名字拼接上路径上的字符串作为表达式来求值。
+
 具体示例可以参考：
+
 [ExpressionTest](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/java/com/xrosstools/xdecision/sample/ExpressionTest.java)
