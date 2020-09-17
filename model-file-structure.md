@@ -2,7 +2,7 @@
 本文主要描述决策树模型文件的结构。首先举例，再进行详细说明
 
 # 模型文件举例
-![Sample.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/overview.png)
+![Sample.xdecision](https://oscimg.oschina.net/oscnet/up-f306a3d2ed79b5d15b0d1736bbdd23a9bb6.png)
 
 [Sample.xdecision模型文件](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/resources/Sample.xdecision)
 
@@ -72,7 +72,7 @@
 0:1代表第0个factor的第1个值。既factor: Age对应的第一个值above 20
 由之前的图可以看出当Age above 20的时候，可以获得decision2
 
-![Sample.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/sample_1.png)
+![Sample.xdecision](https://oscimg.oschina.net/oscnet/up-98b7e29814051e01f72998eab7b15b8d2d9.png)
 
 #### 样例2
 <path index="4">0:0|1:1</path>
@@ -81,18 +81,18 @@
 * 0:0。含义为第0个factor的第0个值，既Age below 20
 * 1:1。含义为第1个factor的第一个值，既Rank为level 2
 
-![Sample.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/sample_2.png)
+![Sample.xdecision](https://oscimg.oschina.net/oscnet/up-1424d77d6ef57cdac470849b23ecb999307.png)
 
 # 新增模型元素
 从install 1.2.0开始，xdecision tree editor的模型文件增加了三个节点。commnets, parser和evaluator。
 commnets允许用户为决策树增加注释；另外两个支持用户更好的定制决策树的使用过程。
 
 ## 样例
-![expression.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/expression_model.png)
+![expression.xdecision](https://oscimg.oschina.net/oscnet/up-44907064e4f39f0e6aff17e411185fdfbce.png)
 
 增加的属性在属性窗口可以进行编辑
 
-![expression.xdecision](https://github.com/hejiehui/xDecision/blob/master/doc/expression_properties.png)
+![expression.xdecision](https://oscimg.oschina.net/oscnet/up-e903c2d749cd9570bc236e1e3ca7fceb636.png)
 
 [expression.xdecision模型文件](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/resources/expression.xdecision)
 
