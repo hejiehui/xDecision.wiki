@@ -215,5 +215,8 @@ XrossEvaluator支持以下数据类型：
 综合示例：
 ![xross_evaluator.xdecision](https://oscimg.oschina.net/oscnet/up-b5003ffa0f14bf87df53eb9784432478b97.png)
 
+模型文件：
+[xross_evaluator.xdecision](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/resources/xross_evaluator.xdecision)
+
 测试代码：
-[XrossEvaluatorTest](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/java/com/xrosstools/xdecision/sample/XrossEvaluatorTest.java))
+[XrossEvaluatorTest](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/java/com/xrosstools/xdecision/sample/XrossEvaluatorTest.java)
