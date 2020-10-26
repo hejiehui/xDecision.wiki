@@ -166,7 +166,7 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
 [DefaultEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/DefaultEvaluator.java)
 
 ### AviatorPathEvaluator
-从xdecision 2.0.0开始提供基于AviatorEvaluator的path实现。xdecision本身对其maven依赖的scope为provided。因此如果用户使用该类，请在主项目里自行添加依赖。
+从xdecision 2.0.0开始提供基于AviatorEvaluator的path实现。xdecision本身对Aviator的maven依赖的scope为provided。因此如果用户使用该类，请在主项目里自行添加依赖。
 
 [AviatorPathEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/ext/AviatorPathEvaluator.java)
 
@@ -175,3 +175,39 @@ commnets允许用户为决策树增加注释；另外两个支持用户更好的
 具体示例可以参考：
 
 [ExpressionTest](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/java/com/xrosstools/xdecision/sample/ExpressionTest.java)
+
+### XrossEvaluator
+为了让用户使用类似SQL的语法定义决策树的条件，从xdecision 2.1.0开始提供XrossEvaluator。这个evaluator同时实现了XDecisionTreeParser 和PathEvaluator 接口。并且不依赖任何第三方组件。
+
+[XrossEvaluator](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision/src/com/xrosstools/xdecision/ext/XrossEvaluator.java)
+
+XrossEvaluator的用法是类似 操作符 操作数 的形式。目前支持以下操作符：
+
+| 操作符 | 含义 | 示例 |
+|-----|-----|-----|
+| == | 等于 | == 123 |
+| <> | 不等于 | <> 123 |
+| > | 大于 | > 123 |
+| >= | 大于等于 | >= 123 |
+| < | 小于 | < 123 |
+| <= | 小于等于 | <= 123 |
+| IS NULL | 为空 | IS NULL |
+| IS NOT NULL | 不为空 | IS NOT NULL |
+| BETWEEN | 在上下界之间 | BETWEEN 123, 456 |
+| NOT BETWEEN | 不在上下界之间 | NOT BETWEEN 123, 456 |
+| IN | 在给定范围里面 | IN 1, 2, 3, 4, 5 |
+| NOT IN | 不在给定范围里面 | NOT IN 1, 2, 3, 4, 5 |
+| STARTS WITH | 以给定值为开头 | STARTS WITH '123' |
+| ENDS WITH | 以给定值为结尾 | ENDS WITH '123' |
+| CONTAINS | 包含给定值 | CONTAINS '123' |
+
+#### 数值类型
+XrossEvaluator支持以下数据类型：
+
+* 数字型，可以直接写数字，例如，123,123.456等
+* 字符型，单引号括起来的字符串。例如'abc'
+* 变量，factor的名字。例如 A。变量可以是普通的数值，字符串或者是集合类型
+
+#### 操作数支持变量
+除了不带操作数的操作符IS NULL和IS NOT NULL之外，带操作数的操作符，其操作数可以是常量，也可以是基于factor的变量。例如：
+== A，IN 123, AList, BETWEEN A,B。等等
