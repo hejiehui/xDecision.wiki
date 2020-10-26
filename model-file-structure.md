@@ -211,3 +211,9 @@ XrossEvaluator支持以下数据类型：
 #### 操作数支持变量
 除了不带操作数的操作符IS NULL和IS NOT NULL之外，带操作数的操作符，其操作数可以是常量，也可以是基于factor的变量。例如：
 == A，IN 123, AList, BETWEEN A,B。等等
+
+综合示例：
+![xross_evaluator.xdecision](https://oscimg.oschina.net/oscnet/up-b5003ffa0f14bf87df53eb9784432478b97.png)
+
+测试代码：
+[XrossEvaluatorTest](https://github.com/hejiehui/xDecision/blob/master/com.xrosstools.xdecision.sample/src/main/java/com/xrosstools/xdecision/sample/XrossEvaluatorTest.java))
